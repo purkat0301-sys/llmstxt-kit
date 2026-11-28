@@ -29,7 +29,7 @@ def test_humanize_and_tokens():
     assert humanize("01-getting-started") == "Getting started"
     assert humanize("api") == "API"
     assert estimate_tokens("abcd" * 10) == 10
-    assert estimate_tokens("你好") == 2
+    assert estimate_tokens("\u4f60\u597d") == 2
 
 
 def test_load_pages_order_drafts_filters():

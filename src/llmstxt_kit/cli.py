@@ -17,6 +17,15 @@ def _common(sp):
     sp.add_argument("--drafts", action="store_true", help="include pages with draft: true")
 
 
+def default_summary(pages) -> tuple[str, str]:
+    """Description of the root index page (index / README / _index), else ("", "")."""
+    for stem in ("index", "README", "readme", "_index"):
+        for pg in pages:
+            if len(pg.path.parts) == 1 and pg.path.stem == stem and pg.description:
+                return pg.description.strip(), str(pg.path)
+    return "", ""
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="llmstxt-kit", description="Build and validate llms.txt from local docs.")
     p.add_argument("--version", action="version", version=__version__)
@@ -25,7 +34,8 @@ def main(argv=None) -> int:
     b = sub.add_parser("build", help="write llms.txt and llms-full.txt")
     _common(b)
     b.add_argument("--name", help="project name for the H1 (default: docs folder name)")
-    b.add_argument("--summary", default="", help="one-line summary for the blockquote")
+    b.add_argument("--summary", default="",
+                   help="one-line summary for the blockquote (default: the description of index.md / README.md)")
     b.add_argument("--base-url", default="", help="prefix links, e.g. https://docs.example.com")
     b.add_argument("--url-style", choices=["md", "html", "clean"], default="md")
     b.add_argument("--optional", action="append", default=[], help="globs listed under '## Optional'")
@@ -67,6 +77,12 @@ def main(argv=None) -> int:
         return 0
 
     name = a.name or a.docs.resolve().name
+    if not a.summary:
+        a.summary, source = default_summary(pages)
+        if a.summary:
+            print(f"  summary from {source} (use --summary to override)")
+        else:
+            print("  no --summary and no index page description: llms.txt will have no summary line", file=sys.stderr)
     a.out.mkdir(parents=True, exist_ok=True)
     txt = build_llms_txt(pages, name, a.summary, "", a.base_url, a.url_style, a.optional)
     (a.out / "llms.txt").write_text(txt, encoding="utf-8")

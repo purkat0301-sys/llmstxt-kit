@@ -86,3 +86,18 @@ def test_cli_build_check_stats(tmp_path, capsys):
 
 def test_cli_empty_folder(tmp_path):
     assert main(["build", str(tmp_path), "--out", str(tmp_path)]) == 1
+
+
+def test_build_takes_summary_from_index_page(tmp_path, capsys):
+    from llmstxt_kit.check import check_text
+    out = tmp_path / "out"
+    assert main(["build", str(DOCS), "--name", "Acme CLI", "--out", str(out), "--no-full"]) == 0
+    txt = (out / "llms.txt").read_text(encoding="utf-8")
+    assert "> Acme CLI turns CSV exports into clean reports." in txt
+    assert "summary from index.md" in capsys.readouterr().out
+    assert [p for p in check_text(txt, DOCS, "") if "summary" in p.message] == []
+
+
+def test_mdx_links_are_rewritten_to_md():
+    from pathlib import PurePosixPath
+    assert page_url(PurePosixPath("guide/setup.mdx")) == "guide/setup.md"

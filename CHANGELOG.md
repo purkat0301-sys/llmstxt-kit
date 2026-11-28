@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 - 2026-11-29
+
+### Changed
+- `build` without `--summary` now uses the root index page's description, so the README Quick start passes `check` with 0 warnings.
+- README documents how `.mdx` pages are linked (`.md` by default, or `--url-style html|clean`).
+
 ## 0.1.0 - 2026-11-29
 
 ### Added

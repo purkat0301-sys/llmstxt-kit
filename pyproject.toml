@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llmstxt-kit"
-version = "0.1.0"
+version = "0.1.1"
 description = "Generate and validate llms.txt and llms-full.txt from a local docs folder: offline, no API key, token counts per page."
 readme = "README.md"
 license = { file = "LICENSE" }

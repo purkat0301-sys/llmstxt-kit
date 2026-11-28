@@ -68,6 +68,9 @@ flowchart LR
 | `llmstxt-kit stats DOCS` | Largest pages by estimated tokens, to decide what goes under Optional |
 | `llmstxt-kit check FILE` | Validate structure (single H1, summary, H2 sections, `- [name](url): notes` items, duplicates) and, with `--root`, link targets |
 
+- **Summary line**: without `--summary`, `build` uses the `description` of your root `index.md` / `README.md` (frontmatter or first paragraph), so the Quick start above passes `check` with 0 warnings. If there is no such description, `build` says so and `check` will warn.
+- **`.mdx` links**: with the default `--url-style md`, a page `guide/setup.mdx` is linked as `guide/setup.md`, because llms.txt is meant to point at Markdown. Make sure your site serves those `.md` files, or use `--url-style html` (`guide/setup.html`) or `--url-style clean` (`guide/setup`) to link to the rendered pages.
+
 ## Use it in CI
 
 ```yaml

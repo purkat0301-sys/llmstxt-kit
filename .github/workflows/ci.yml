@@ -22,3 +22,9 @@ jobs:
         run: |
           llmstxt-kit build examples/docs --name "Acme CLI" --out /tmp/out --optional 'blog/**'
           llmstxt-kit check /tmp/out/llms.txt --root examples/docs
+      - name: README quick start gives 0 warnings
+        run: |
+          cp -r examples/docs docs-qs
+          llmstxt-kit build docs-qs --name "My Project" --base-url https://docs.example.com --out static
+          llmstxt-kit check static/llms.txt --root docs-qs --base-url https://docs.example.com | tee check.txt
+          grep "0 error(s), 0 warning(s)" check.txt

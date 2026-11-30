@@ -10,7 +10,7 @@
 [![CI](https://github.com/purkat0301-sys/llmstxt-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/purkat0301-sys/llmstxt-kit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](pyproject.toml)
-[![Dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](pyproject.toml)
+[![Dependencies: 0 on Python 3.11+](https://img.shields.io/badge/dependencies-0%20on%203.11%2B-brightgreen.svg)](pyproject.toml)
 
 <img src="docs/demo.png" alt="llmstxt-kit building llms.txt from the example docs folder" width="900">
 
@@ -32,13 +32,14 @@ Your docs already exist as clean Markdown in your repository, so build from that
 - 📁 **Reads your docs folder**: `.md`, `.mdx`, `.markdown`; works with Docusaurus, MkDocs, VitePress, Starlight, Nextra or plain folders
 - 🏷️ **Smart titles and summaries** from frontmatter (`title`, `description`) or the first heading and paragraph
 - 🗂️ **Sections from folders**, ordered by `sidebar_position` / `nav_order` / `weight`, with `index.md` first
+- ⚙️ **`llmstxt.toml` settings file**: your own section titles and order, project name, summary and options in one committed file
 - 🧽 **MDX clean-up**: removes `import`/`export` lines, JSX components and comments, but never touches code blocks
 - ⭐ **`## Optional` section** for pages AI tools may skip (`--optional 'blog/**'`)
 - 🎯 **Include / exclude globs** and draft skipping (`draft: true`)
 - 🔗 **Link styles**: keep `.md`, `.html`, or clean URLs, with any `--base-url`
 - 📏 **Token estimates** per page and total, plus a `--max-tokens` budget that fails CI
 - ✅ **`check`** validates any `llms.txt` against the format and verifies links point to real files
-- 🪶 Zero dependencies, runs offline in seconds
+- 🪶 No dependencies on Python 3.11+ (`tomli` on 3.10), runs offline in seconds
 
 ## Quick start
 
@@ -70,6 +71,28 @@ flowchart LR
 
 - **Summary line**: without `--summary`, `build` uses the `description` of your root `index.md` / `README.md` (frontmatter or first paragraph), so the Quick start above passes `check` with 0 warnings. If there is no such description, `build` says so and `check` will warn.
 - **`.mdx` links**: with the default `--url-style md`, a page `guide/setup.mdx` is linked as `guide/setup.md`, because llms.txt is meant to point at Markdown. Make sure your site serves those `.md` files, or use `--url-style html` (`guide/setup.html`) or `--url-style clean` (`guide/setup`) to link to the rendered pages.
+
+## Settings file
+
+Put `llmstxt.toml` in your docs folder (or pass `--config`) to keep options in the repo and name your own sections:
+
+```toml
+name = "Acme CLI"
+base_url = "https://docs.example.com"
+optional = ["blog/**"]
+
+[[sections]]
+title = "Start here"
+pages = ["index.md", "guide/01-install.md"]
+
+[[sections]]
+title = "Reference"
+pages = ["api/**", "guide/**"]
+```
+
+- Sections appear in the order written; pages inside follow the order of the globs. Pages that match no section keep their folder section.
+- Also supported: `summary`, `details`, `url_style`, `include`, `exclude`, `drafts`, `max_tokens`. Unknown keys are an error, not silently ignored.
+- Command-line options win over the file; `--no-config` ignores it. Full example: [examples/llmstxt.toml](examples/llmstxt.toml).
 
 ## Use it in CI
 
@@ -112,7 +135,7 @@ Status of the firecrawl feature requests is as of 2026-11-29. If you do not have
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md): config file, per-section summaries, `.rst` support, `check --online`.
+See [ROADMAP.md](ROADMAP.md): per-page `.md` mirrors, `check --online`, `.rst` support.
 
 ## Related tools
 

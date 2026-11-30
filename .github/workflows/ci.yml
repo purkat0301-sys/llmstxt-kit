@@ -22,6 +22,13 @@ jobs:
         run: |
           llmstxt-kit build examples/docs --name "Acme CLI" --out /tmp/out --optional 'blog/**'
           llmstxt-kit check /tmp/out/llms.txt --root examples/docs
+      - name: settings file example builds and checks clean
+        run: |
+          llmstxt-kit build examples/docs --config examples/llmstxt.toml --out /tmp/cfg | tee build.txt
+          grep "settings from examples/llmstxt.toml" build.txt
+          grep "^## Start here" /tmp/cfg/llms.txt
+          llmstxt-kit check /tmp/cfg/llms.txt --root examples/docs --base-url https://docs.example.com | tee check-cfg.txt
+          grep " 0 error(s)" check-cfg.txt
       - name: README quick start gives 0 warnings
         run: |
           cp -r examples/docs docs-qs

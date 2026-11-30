@@ -1,0 +1,16 @@
+# Settings for `llmstxt-kit build examples/docs --config examples/llmstxt.toml`.
+# Command-line options win over these values.
+name = "Acme CLI"
+details = "Acme CLI is a command-line tool. Start with the install guide, then the report reference."
+base_url = "https://docs.example.com"
+optional = ["blog/**"]
+
+# Custom sections, in this order. A page goes to the first section whose globs match it,
+# in the order the globs are listed. Pages that match no section keep their folder section.
+[[sections]]
+title = "Start here"
+pages = ["index.md", "guide/01-install.md"]
+
+[[sections]]
+title = "Reference"
+pages = ["api/**", "guide/**"]
